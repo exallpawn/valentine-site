@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reasons I Love You ❤️</title>
+  <style>
+    :root{
+      --bg1:#ffdde1;
+      --bg2:#ee9ca7;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --accent:#ff3b6b;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* floating hearts */
+    .heart{
+      position:fixed;
+      bottom:-20px;
+      width:18px;
+      height:18px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      opacity:.7;
+      animation: floatUp linear infinite;
+      z-index:0;
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      background: var(--accent);
+      border-radius:50%;
+    }
+    .heart:before{ left:-9px; top:0; }
+    .heart:after{ top:-9px; left:0; }
+
+    @keyframes floatUp{
+      0%{ transform:translateY(0) rotate(45deg); opacity:.0; }
+      10%{ opacity:.7; }
+      100%{ transform:translateY(-110vh) rotate(45deg); opacity:0; }
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 42px 18px 70px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.5);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.12);
+    }
+
+    h1{
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle{
+      margin: 0 0 22px;
+      opacity:.9;
+      line-height:1.4;
+      font-size: 16px;
+    }
+
+    .name{
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .reason{
+      background: rgba(255,255,255,.85);
+      border-radius: 18px;
+      padding: 16px 14px;
+      border: 1px solid rgba(0,0,0,.06);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .reason:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+    }
+
+    .num{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:28px;height:28px;
+      border-radius:999px;
+      background: rgba(255,59,107,.12);
+      color: var(--accent);
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .reason p{
+      margin:0;
+      line-height:1.4;
+      font-size:15px;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      margin-top: 18px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      border:none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor:pointer;
+      background: var(--accent);
+      color:white;
+      box-shadow: 0 10px 20px rgba(255,59,107,.28);
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    button:hover{ transform: translateY(-2px); }
+    button.secondary{
+      background: rgba(0,0,0,.08);
+      color: var(--text);
+      box-shadow:none;
+    }
+
+    .footerNote{
+      margin-top: 18px;
+      font-size: 14px;
+      opacity:.9;
+      line-height:1.5;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .finalCard{
+      margin-top:18px;
+      background: rgba(255,255,255,.92);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .finalCard h2{
+      margin:0 0 8px;
+      font-size: 20px;
+    }
+
+    .finalCard p{
+      margin:0;
+      line-height:1.5;
+    }
+
+    .tiny{
+      font-size:12px;
+      opacity:.75;
+      margin-top: 10px;
+    }
+
+    /* small photo strip */
+    .photos{
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding: 10px 2px 2px;
+      margin-top: 14px;
+    }
+    .photos img{
+      height: 120px;
+      width: auto;
+      border-radius: 16px;
+      border: 2px solid rgba(255,255,255,.8);
+      box-shadow: 0 8px 18px rgba(0,0,0,.12);
+      flex: 0 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Hearts will be created by JS -->
+
+  <div class="wrap">
+    <div class="card">
+      <h1>Reasons I Love You <span class="name">❤️</span></h1>
+      <p class="subtitle">
+        Hi <span class="name" id="theirName">Wifey</span> —
+        I made this little page to remind you how much you mean to me.
+      </p>
+
+      <!-- Optional photo strip (replace with your own images) -->
+      <div class="photos" aria-label="photo strip">
+        <img src="./images/IMG_0676.JPEG" alt="memory 1">
+        <img src="./images/IMG_0677.JPEG" alt="memory 2">
+        <img src="./images/IMG_0719.JPEG" alt="memory 3">
+        <img src="./images/IMG_0729.JPEG" alt="memory 4">
+        <img src="./images/IMG_0782.JPEG" alt="memory 4">
+      </div>
+
+      <div class="controls">
+        <button id="revealBtn">Reveal a reason 💌</button>
+        <button class="secondary" id="revealAllBtn">Reveal all ✨</button>
+        <button class="secondary" id="resetBtn">Reset 🔁</button>
+      </div>
+
+      <div class="grid" id="reasonsGrid"></div>
+
+      <div class="finalCard hidden" id="finalCard">
+        <h2>One more thing…</h2>
+        <p id="finalMessage">
+          You’re my favorite person. Happy Valentine’s Day ❤️
+        </p>
+        <div class="tiny">Made with love (and a bit of code).</div>
+      </div>
+
+      <p class="footerNote">
+        PS: More Travel to come ! ❤️❤️❤️❤️
+      </p>
+    </div>
+  </div>
+
+  <script>
+
+    const NAME = "Wifey";     
+const REASONS = [
+  "You make my days feel lighter and less stressful every time I see your message.",
+  "You always understand me and support me, even when I don’t know how to explain myself.",
+  "Being with you brings me a kind of peace I’ve never felt before.",
+  "You feel like home to me — safe, warm, and where I belong.",
+  "Even simple moments, like watching Single’s Inferno together, feel special with you.",
+  "You believe in me, even when I doubt myself.",
+  "You support me in every decision I make, and that means more to me than you know."
+];
+
+
+    // Optional final message
+    const FINAL_MESSAGE = "I Love You always and forever! ❤️, HAPPY VALENTINES, Hope soon we can be together in this special day!.";
+
+    // Set name + message
+    document.getElementById("theirName").textContent = NAME;
+    document.getElementById("finalMessage").textContent = FINAL_MESSAGE;
+
+    const grid = document.getElementById("reasonsGrid");
+    const finalCard = document.getElementById("finalCard");
+
+    let revealedCount = 0;
+
+    function renderCards() {
+      grid.innerHTML = "";
+      REASONS.forEach((text, i) => {
+        const div = document.createElement("div");
+        div.className = "reason hidden";
+        div.dataset.index = i;
+
+        div.innerHTML = `
+          <div class="num">${i + 1}</div>
+          <p>${text}</p>
+        `;
+
+        grid.appendChild(div);
+      });
+    }
+
+    function revealNext() {
+      const next = grid.querySelector(".reason.hidden");
+      if (!next) {
+        finalCard.classList.remove("hidden");
+        return;
+      }
+      next.classList.remove("hidden");
+      revealedCount++;
+
+      if (revealedCount === REASONS.length) {
+        finalCard.classList.remove("hidden");
+      }
+    }
+
+    function revealAll() {
+      grid.querySelectorAll(".reason.hidden").forEach(el => el.classList.remove("hidden"));
+      revealedCount = REASONS.length;
+      finalCard.classList.remove("hidden");
+    }
+
+    function resetAll() {
+      revealedCount = 0;
+      finalCard.classList.add("hidden");
+      grid.querySelectorAll(".reason").forEach(el => el.classList.add("hidden"));
+    }
+
+    // Buttons
+    document.getElementById("revealBtn").addEventListener("click", revealNext);
+    document.getElementById("revealAllBtn").addEventListener("click", revealAll);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    // Floating hearts animation
+    function spawnHeart() {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.animationDuration = (4 + Math.random() * 4) + "s";
+      h.style.transform = `rotate(45deg) scale(${0.7 + Math.random() * 1.2})`;
+      document.body.appendChild(h);
+
+      setTimeout(() => h.remove(), 9000);
+    }
+    setInterval(spawnHeart, 450);
+
+    // init
+    renderCards();
+  </script>
+</body>
+</html>
